@@ -1,0 +1,1 @@
+const fs=require('fs'),p=__dirname+'/verify.cjs';let s=fs.readFileSync(p,'utf8').replace("await tab(require('url').pathToFileURL(file).href)","await tab('about:blank');await t.ev('document.body.innerHTML='+JSON.stringify('<video muted src=\"data:video/webm;base64,'+fs.readFileSync(file).toString('base64')+'\"></video>'))");fs.writeFileSync(p,s)
